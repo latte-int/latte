@@ -168,7 +168,8 @@ void PolytopeValuation::dilatePolytopeOneCone(const ZZ & factor)
 		//long divide(ZZ& q, const ZZ& a, const ZZ& b);
 		// if b | a, sets q = a/b and returns 1; otherwise returns 0.
 		ZZ newFactor;
-		assert(divide(newFactor, factor, v->first[numOfVarsOneCone-1]));
+		long divisible = divide(newFactor, factor, v->first[numOfVarsOneCone-1]);
+		assert(divisible);
 		v->first *= newFactor; //scalor-vector mult.
 		v->first[numOfVarsOneCone-1] = factor; //here, we lose the org. polytope.
 	}//for eacy vertex saved in the ray.
